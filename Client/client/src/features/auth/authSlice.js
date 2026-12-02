@@ -1,12 +1,13 @@
+
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import authService from './authService'
 
 const user = JSON.parse(localStorage.getItem('user'))
 
 const initialState = {
-  user:    user || null,
+  user: user || null,
   loading: false,
-  error:   null,
+  error: null,
   success: false,
   message: '',
 }
@@ -83,6 +84,7 @@ export const resetPassword = createAsyncThunk(
     }
   }
 )
+
 export const changePassword = createAsyncThunk(
   'auth/changePassword',
   async ({ currentPassword, newPassword }, thunkAPI) => {
@@ -95,20 +97,20 @@ export const changePassword = createAsyncThunk(
     }
   }
 )
+
 const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
     reset: (state) => {
       state.loading = false
-      state.error   = null
+      state.error = null
       state.success = false
       state.message = ''
     },
     clearError: (state) => {
       state.error = null
     },
-    // ✅ Update user in state and localStorage
     updateUser: (state, action) => {
       state.user = { ...state.user, ...action.payload }
       localStorage.setItem('user', JSON.stringify(state.user))
@@ -117,97 +119,119 @@ const authSlice = createSlice({
   extraReducers: (builder) => {
     builder
       // Login
-      .addCase(login.pending,   (state) => { state.loading = true; state.error = null })
+      .addCase(login.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
       .addCase(login.fulfilled, (state, action) => {
         state.loading = false
-        state.user    = action.payload
+        state.user = action.payload
         state.success = true
         localStorage.setItem('user', JSON.stringify(action.payload))
       })
-      .addCase(login.rejected,  (state, action) => {
+      .addCase(login.rejected, (state, action) => {
         state.loading = false
-        state.error   = action.payload
-        state.user    = null
+        state.error = action.payload
+        state.user = null
       })
 
       // Register
-      .addCase(register.pending,   (state) => { state.loading = true; state.error = null })
+      .addCase(register.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
       .addCase(register.fulfilled, (state, action) => {
         state.loading = false
-        state.user    = action.payload
+        state.user = action.payload
         state.success = true
         localStorage.setItem('user', JSON.stringify(action.payload))
       })
-      .addCase(register.rejected,  (state, action) => {
+      .addCase(register.rejected, (state, action) => {
         state.loading = false
-        state.error   = action.payload
-        state.user    = null
+        state.error = action.payload
+        state.user = null
       })
 
       // Logout
       .addCase(logout.fulfilled, (state) => {
-        state.user    = null
+        state.user = null
         state.success = false
-        state.error   = null
+        state.error = null
         localStorage.removeItem('user')
       })
 
       // Get Me
-      .addCase(getMe.pending,   (state) => { state.loading = true })
+      .addCase(getMe.pending, (state) => {
+        state.loading = true
+      })
       .addCase(getMe.fulfilled, (state, action) => {
         state.loading = false
-        // Merge with existing (keep token)
         state.user = { ...state.user, ...action.payload }
         localStorage.setItem('user', JSON.stringify(state.user))
       })
-      .addCase(getMe.rejected,  (state, action) => {
+      .addCase(getMe.rejected, (state, action) => {
         state.loading = false
-        state.error   = action.payload
+        state.error = action.payload
       })
 
       // Update Profile
-      .addCase(updateUserProfile.pending,   (state) => { state.loading = true; state.error = null })
+      .addCase(updateUserProfile.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
       .addCase(updateUserProfile.fulfilled, (state, action) => {
         state.loading = false
         state.success = true
-        // ✅ Update user and persist to localStorage
         state.user = { ...state.user, ...action.payload }
         localStorage.setItem('user', JSON.stringify(state.user))
       })
-      .addCase(updateUserProfile.rejected,  (state, action) => {
+      .addCase(updateUserProfile.rejected, (state, action) => {
         state.loading = false
-        state.error   = action.payload
+        state.error = action.payload
       })
 
       // Forgot Password
-      .addCase(forgotPassword.pending,   (state) => { state.loading = true; state.error = null })
+      .addCase(forgotPassword.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
       .addCase(forgotPassword.fulfilled, (state, action) => {
         state.loading = false
         state.success = true
         state.message = action.payload?.message || ''
       })
-      .addCase(forgotPassword.rejected,  (state, action) => {
+      .addCase(forgotPassword.rejected, (state, action) => {
         state.loading = false
-        state.error   = action.payload
+        state.error = action.payload
       })
 
       // Reset Password
-      .addCase(resetPassword.pending,   (state) => { state.loading = true; state.error = null })
-      .addCase(resetPassword.fulfilled, (state) => { state.loading = false; state.success = true })
-      .addCase(resetPassword.rejected,  (state, action) => {
+      .addCase(resetPassword.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
+      .addCase(resetPassword.fulfilled, (state) => {
         state.loading = false
-        state.error   = action.payload
-              // Change Password
-      .addCase(changePassword.pending,   (state) => { state.loading = true; state.error = null })
+        state.success = true
+      })
+      .addCase(resetPassword.rejected, (state, action) => {
+        state.loading = false
+        state.error = action.payload
+      })
+
+      // Change Password
+      .addCase(changePassword.pending, (state) => {
+        state.loading = true
+        state.error = null
+      })
       .addCase(changePassword.fulfilled, (state, action) => {
         state.loading = false
         state.success = true
         state.message = action.payload?.message || 'Password changed'
       })
-      .addCase(changePassword.rejected,  (state, action) => {
+      .addCase(changePassword.rejected, (state, action) => {
         state.loading = false
-        state.error   = action.payload
-      })
+        state.error = action.payload
       })
   },
 })

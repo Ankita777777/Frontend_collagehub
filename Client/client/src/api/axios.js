@@ -1,8 +1,9 @@
+
 import axios from 'axios'
 import { toast } from 'react-toastify'
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://collagehub.onrender.com',
+  baseURL: import.meta.env.VITE_API_URL || 'https://collagehub.onrender.com/api',
   timeout: 15000,
 })
 
@@ -10,9 +11,11 @@ const API = axios.create({
 API.interceptors.request.use(
   (config) => {
     const user = JSON.parse(localStorage.getItem('user') || '{}')
+
     if (user?.token) {
       config.headers.Authorization = `Bearer ${user.token}`
     }
+
     return config
   },
   (error) => Promise.reject(error)
@@ -22,8 +25,7 @@ API.interceptors.request.use(
 API.interceptors.response.use(
   (response) => response,
   (error) => {
-    const status  = error.response?.status
-    const message = error.response?.data?.message || 'Network error'
+    const status = error.response?.status
 
     if (status === 401) {
       localStorage.removeItem('user')

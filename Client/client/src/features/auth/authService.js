@@ -1,3 +1,4 @@
+
 import API from '../../api/axios'
 
 const login = async (credentials) => {
@@ -5,10 +6,15 @@ const login = async (credentials) => {
   if (res.data) localStorage.setItem('user', JSON.stringify(res.data))
   return res.data
 }
+
 const changePassword = async (currentPassword, newPassword) => {
-  const res = await api.put('/auth/change-password', { currentPassword, newPassword })
+  const res = await API.put('/auth/change-password', {
+    currentPassword,
+    newPassword
+  })
   return res.data
 }
+
 const register = async (userData) => {
   const res = await API.post('/auth/register', userData)
   if (res.data) localStorage.setItem('user', JSON.stringify(res.data))
@@ -24,7 +30,6 @@ const getMe = async () => {
   return res.data
 }
 
-// ✅ New — update profile with photo support
 const updateProfile = async (formData) => {
   const res = await API.put('/auth/update-profile', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
@@ -43,8 +48,14 @@ const resetPassword = async (token, password) => {
 }
 
 const authService = {
-  login, register, logout, getMe,
-  updateProfile, forgotPassword, resetPassword, changePassword
+  login,
+  register,
+  logout,
+  getMe,
+  updateProfile,
+  forgotPassword,
+  resetPassword,
+  changePassword
 }
 
 export default authService
