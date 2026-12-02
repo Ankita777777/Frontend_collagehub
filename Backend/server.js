@@ -10,7 +10,9 @@ connectDB()
 
 const app = express()
 const allowedOrigins = [
-  "https://collage-hub11.vercel.app",
+  
+    'https://frontend-collagehub.vercel.app',
+
   "http://localhost:5173", // local Vite dev
 ];
 
