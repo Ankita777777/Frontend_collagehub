@@ -19,7 +19,7 @@ const Login = () => {
   const dispatch  = useDispatch()
   const navigate  = useNavigate()
   const { user, loading, error } = useSelector((state) => state.auth)
-  const [form,    setForm]    = useState({ email: '', password: '' })
+  const [form,     setForm]     = useState({ email: '', password: '' })
   const [showPass, setShowPass] = useState(false)
   const [errors,   setErrors]   = useState({})
 
@@ -62,18 +62,20 @@ const Login = () => {
           <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
             {/* Logo */}
             <Box sx={{ textAlign: 'center', mb: 3 }}>
-              <Box sx={{
-                bgcolor: 'primary.main', width: 60, height: 60,
-                borderRadius: 3, display: 'flex',
-                alignItems: 'center', justifyContent: 'center',
-                mx: 'auto', mb: 2, boxShadow: 3,
-              }}>
+              <Box
+                sx={{
+                  bgcolor: 'primary.main', width: 60, height: 60,
+                  borderRadius: 3, display: 'flex',
+                  alignItems: 'center', justifyContent: 'center',
+                  mx: 'auto', mb: 2, boxShadow: 3,
+                }}
+              >
                 <SchoolIcon sx={{ color: 'white', fontSize: 32 }} />
               </Box>
-              <Typography variant="h5" fontWeight={800} color="primary.main">
+              <Typography variant="h5" sx={{ fontWeight: 800, color: 'primary.main' }}>
                 Welcome Back
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 PMC College Portal
               </Typography>
             </Box>
@@ -95,12 +97,14 @@ const Login = () => {
                 }}
                 error={Boolean(errors.email)}
                 helperText={errors.email}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <EmailIcon color="action" fontSize="small" />
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <EmailIcon color="action" fontSize="small" />
+                      </InputAdornment>
+                    ),
+                  },
                 }}
               />
               <TextField
@@ -115,19 +119,28 @@ const Login = () => {
                 }}
                 error={Boolean(errors.password)}
                 helperText={errors.password}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <LockIcon color="action" fontSize="small" />
-                    </InputAdornment>
-                  ),
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton onClick={() => setShowPass(!showPass)} edge="end" size="small">
-                        {showPass ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
-                      </IconButton>
-                    </InputAdornment>
-                  ),
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <LockIcon color="action" fontSize="small" />
+                      </InputAdornment>
+                    ),
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton
+                          onClick={() => setShowPass(!showPass)}
+                          edge="end"
+                          size="small"
+                          aria-label={showPass ? 'Hide password' : 'Show password'}
+                        >
+                          {showPass
+                            ? <VisibilityOffIcon fontSize="small" />
+                            : <VisibilityIcon fontSize="small" />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  },
                 }}
               />
 
@@ -154,14 +167,14 @@ const Login = () => {
 
             <Divider sx={{ my: 3 }} />
 
-            <Typography variant="body2" textAlign="center">
+            <Typography variant="body2" sx={{ textAlign: 'center' }}>
               Don't have an account?{' '}
               <Link to="/register" style={{ color: '#1565C0', fontWeight: 700, textDecoration: 'none' }}>
                 Register here
               </Link>
             </Typography>
 
-            <Typography variant="body2" textAlign="center" mt={1}>
+            <Typography variant="body2" sx={{ textAlign: 'center', mt: 1 }}>
               <Link to="/results/check" style={{ color: '#E65100', fontSize: 13, textDecoration: 'none' }}>
                 🔍 Check Result Without Login
               </Link>
